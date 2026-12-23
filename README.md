@@ -33,7 +33,7 @@ around each attack raise nothing.
 | | |
 |---|---|
 | **Collect** | Recordings (`.json` lines, `.zip`, `.tar.gz`, `.log`), **this PC's live event logs** (Get-WinEvent with every EventData field, remembering where it stopped), **syslog** over UDP (RFC 3164/5424; sshd and sudo understood), **tail** of growing log files, and the console's own logins |
-| **Normalise** | Sysmon (17 event types), Security (40 event ids), System, PowerShell, winlogbeat JSON, sshd, Keystone. One schema: `host user process parent_process command_line target src_ip action ...`. Clock offsets in the recordings are corrected |
+| **Normalise** | Sysmon (16 event types), Security (34 event ids), System, PowerShell, winlogbeat JSON, sshd, Keystone. One schema: `host user process parent_process command_line target src_ip action ...`. Clock offsets in the recordings are corrected |
 | **Search** | **VQL**: `source = "sysmon" and event_id = 10 and target endswith "\lsass.exe" \| count by process, access`. Compiles to parameterised SQL. Clickable drill-down, pivots from any event |
 | **Detect** | 29 rules: **match**, **threshold** (`count`, `distinct`) and **sequence** (A then B within a window, for the same host or IP), plus **building blocks** that add context without opening offenses |
 | **Offenses** | Alerts about one host, IP or user chain into an offense. **Magnitude** comes from severity, credibility and asset relevance, plus a bonus when the attack spans 3+ tactics. Triage with status, assignee, verdict and notes |
@@ -84,7 +84,7 @@ python -m mradar collect --db mine.db     # run as administrator to include Secu
 | Attack (tool) | What Mradar saw | Rule(s) |
 |---|---|---|
 | LSASS dump with comsvcs.dll (Atomic) | `rundll32 comsvcs.dll MiniDump 756 ...lsass-comsvcs.dmp full`, then Sysmon 10 on lsass with **0x1fffff** | `lsass-dump-comsvcs`, `lsass-memory-access` |
-| Mimikatz logonpasswords (Empire) | PowerShell opening lsass with **0x1010** an hour into an encoded stager | `encoded-powershell-then-lsass` (sequence) |
+| Mimikatz logonpasswords (Empire) | PowerShell opening lsass with **0x1010** seconds after an encoded stager started | `encoded-powershell-then-lsass` (sequence) |
 | DCSync (Covenant) | 4662 with the DS-Replication-Get-Changes GUIDs from the user `pgustavo`, not a DC account | `dcsync` |
 | NTDS.dit theft (Atomic) | `ntdsutil "ac i ntds" "ifm" "create full C:\Windows\Temp\ntds_T1003"` on DC01 | `ntds-extraction` |
 | PsExec (Empire) | service `Updater` = `%COMSPEC% /C start /b powershell -enc ...` from WORKSTATION5 over RPC | `psexec-style-remote-service` and 5 more |
