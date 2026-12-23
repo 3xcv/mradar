@@ -1,0 +1,42 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit, detection and console tests
+        run: python -m unittest discover -s tests -v
+      - name: Demo from the real recordings
+        run: |
+          python -m mradar --db ci.db demo
+          python -m mradar --db ci.db search "action = \"logon_failure\" | count by source, src_ip"
+      - name: Evidence package round trip
+        run: |
+          python -m mradar --db ci.db evidence 1 -o evidence.zip --analyst ci
+          python -m mradar verify evidence.zip
+
+  live-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect this runner's own event logs and run the rules
+        run: |
+          python -m mradar --db live.db collect --channel System --channel Application --channel "Windows PowerShell" --max 500
+          python -m mradar --db live.db search "ts > 0 | count by source"
+          python -m mradar --db live.db offenses
