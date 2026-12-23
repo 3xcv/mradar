@@ -125,6 +125,12 @@ def cmd_search(a):
             print("\t".join("" if v is None else str(v) for v in row))
         return
     from .web import summary_text, utc
+    if r["columns"]:
+        print("\t".join(r["columns"]))
+        for ev in r["rows"]:
+            print("\t".join(utc(ev[c]) if c == "ts" else "" if ev[c] is None else str(ev[c]) for c in r["columns"]))
+        print(f"{r['total']} matching event(s), {len(r['rows'])} shown")
+        return
     for ev in r["rows"]:
         print(f"{utc(ev['ts'])}  {ev['host'] or '-':<14} {ev['source']:<11} {ev['event_id'] or '':<5} {summary_text(ev)[:150]}")
     print(f"{r['total']} matching event(s), {len(r['rows'])} shown")
