@@ -22,6 +22,8 @@
 
 ---
 
+<p align="center"><img src="docs/demo.gif" alt="Mradar listing offenses from real attack recordings, searching LSASS access, then the console" width="100%"/></p>
+
 Mradar is a small security information and event management system:
 
 1. **Collect** Windows event logs, syslog and application logs.
