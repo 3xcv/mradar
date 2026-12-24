@@ -1,10 +1,26 @@
-# Mradar: a SIEM that catches real attacks in real logs
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:e5534b&height=180&section=header&text=Mradar&fontSize=56&fontColor=ffffff&fontAlignY=34&desc=a%20SIEM%20that%20catches%20real%20attacks%20in%20real%20logs&descAlignY=56&descSize=17" alt="Mradar: a SIEM that catches real attacks in real logs" width="100%"/>
+</p>
 
-[![tests](https://github.com/3xcv/mradar/actions/workflows/tests.yml/badge.svg)](https://github.com/3xcv/mradar/actions/workflows/tests.yml)
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
-![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
-![ATT&CK techniques](https://img.shields.io/badge/ATT%26CK-27%20techniques-red)
-![License: MIT](https://img.shields.io/badge/license-MIT-yellow)
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&pause=1200&color=FF6B6B&center=true&vCenter=true&width=640&lines=A%20SIEM%20tested%20on%20real%20attacks;29%20rules%2C%2027%20ATT%26CK%20techniques;Offenses%2C%20VQL%20search%2C%20evidence%20with%20custody" alt="A SIEM tested on real attacks · 29 rules, 27 ATT&CK techniques · Offenses, VQL search, evidence with custody"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/3xcv/mradar/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/3xcv/mradar/tests.yml?branch=main&style=for-the-badge&label=tests&labelColor=0d1117" alt="tests"/></a>
+  <a href="https://github.com/3xcv/mradar/releases/latest"><img src="https://img.shields.io/github/v/release/3xcv/mradar?style=for-the-badge&labelColor=0d1117&color=00d4ff" alt="latest release"/></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&labelColor=0d1117" alt="Python: 3.10+"/>
+  <img src="https://img.shields.io/badge/Dependencies-none-2ea44f?style=for-the-badge&labelColor=0d1117" alt="Dependencies: none"/>
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&labelColor=0d1117" alt="License: MIT"/>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/ATT%26CK-27%20techniques-C8102E?style=for-the-badge&labelColor=0d1117" alt="ATT&CK: 27 techniques"/>
+  <img src="https://img.shields.io/badge/Data-18%20OTRF%20recordings-0f3460?style=for-the-badge&labelColor=0d1117" alt="Data: 18 OTRF recordings"/>
+</p>
+
+<p align="center"><a href="#what-it-does">What it does</a> · <a href="#quick-start">Quick start</a> · <a href="#the-console">The console</a> · <a href="#what-the-real-recordings-show">What the real recordings show</a> · <a href="#walkthrough">Walkthrough</a> · <a href="#commands">Commands</a></p>
+
+---
 
 Mradar is a small security information and event management system:
 
