@@ -391,6 +391,13 @@ class Web(unittest.TestCase):
         cls.port = cls.srv.server_address[1]
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
 
+    def one(self, sql):
+        conn = db.connect(self.path)   # closed explicitly: Windows cannot delete an open database
+        try:
+            return conn.execute(sql).fetchone()[0]
+        finally:
+            conn.close()
+
     @classmethod
     def tearDownClass(cls):
         cls.srv.shutdown()
@@ -443,14 +450,14 @@ class Web(unittest.TestCase):
         self.assertEqual(decode_powershell("powershell -noP -enc " + "VwByAGkAdABlAC0ASABvAHMAdAAgADwAYgA+AGgAaQA8AC8AYgA+AA=="), "Write-Host <b>hi</b>")
         self.assertIsNone(decode_powershell("powershell -ExecutionPolicy Bypass -File x.ps1"))
         cookie, _ = self.login()
-        eid = db.connect(self.path).execute("SELECT id FROM events WHERE action = 'process_create' AND command_line LIKE '%-enc %' LIMIT 1").fetchone()[0]
+        eid = self.one("SELECT id FROM events WHERE action = 'process_create' AND command_line LIKE '%-enc %' LIMIT 1")
         r, body = self.req("GET", f"/events/{eid}", cookie=cookie)
         self.assertIn(b"Decoded PowerShell", body)
         self.assertIn(b"EnableScriptBlockInvocationLogging", body)   # the real Empire stager switches off logging first
 
     def test_offense_triage_csrf_and_evidence(self):
         cookie, csrf = self.login()
-        oid = db.connect(self.path).execute("SELECT id FROM offenses").fetchone()[0]
+        oid = self.one("SELECT id FROM offenses")
         r, body = self.req("GET", f"/offenses/{oid}", cookie=cookie)
         self.assertIn(b"T1059.005", body)
         r, _ = self.req("POST", f"/offenses/{oid}", {"status": "investigating", "csrf": "forged"}, cookie)
