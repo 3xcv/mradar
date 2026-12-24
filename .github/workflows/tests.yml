@@ -20,6 +20,7 @@ jobs:
       - name: Unit, detection and console tests
         run: python -m unittest discover -s tests -v
       - name: Demo from the real recordings
+        shell: bash   # PowerShell would strip the inner quotes of the search
         run: |
           python -m mradar --db ci.db demo
           python -m mradar --db ci.db search "action = \"logon_failure\" | count by source, src_ip"
